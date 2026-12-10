@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155535-5D2C-ZeckendorfGreedyPermutationA370630",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_0=0$, $F_1=1$, and $F_{k+2}=F_{k+1}+F_k$. For each positive integer $m$, let $Z(m)$ be the unique finite set of pairwise nonconsecutive indices $k\\ge 2$ such that $m=\\sum_{k\\in Z(m)}F_k$.\n\nStart with $a(1)=1$. For each $n\\ge 1$, choose $a(n+1)$ to be the least positive integer $m$ such that\n$$\nm\\notin\\{a(1),\\ldots,a(n)\\}\n\\qquad\\text{and}\\qquad\n|Z(a(n))\\cap Z(m)|=1.\n$$\n\nProve or disprove that this rule defines $a(n)$ for every $n\\ge 1$ and that the resulting sequence is a permutation of the positive integers. In other words, every positive integer occurs at exactly one positive index of this same sequence.",
+          "title": "OEIS A370630 permutation conjecture for the Zeckendorf greedy sequence",
+          "value": "The conjecture asks whether the least unused choice based on one shared Zeckendorf summand eventually visits every positive integer."
+        },
+        "zh": {
+          "statement": "设 $F_0=0$、$F_1=1$，且 $F_{k+2}=F_{k+1}+F_k$。对每个正整数 $m$，记 $Z(m)$ 为满足 $m=\\sum_{k\\in Z(m)}F_k$ 的唯一有限下标集，其中每个下标 $k\\ge 2$，且任意两个下标都不相邻。\n\n令 $a(1)=1$。对每个 $n\\ge 1$，取 $a(n+1)$ 为满足下列条件的最小正整数 $m$：\n$$\nm\\notin\\{a(1),\\ldots,a(n)\\}\n\\qquad\\text{且}\\qquad\n|Z(a(n))\\cap Z(m)|=1.\n$$\n\n请证明或否证该规则对每个 $n\\ge 1$ 都能定义 $a(n)$，且所得数列是正整数的一个排列。也就是说，每个正整数都在同一个数列中恰好出现一次，且其下标为正。",
+          "title": "OEIS A370630 的齐肯多夫贪心数列排列猜想",
+          "value": "该猜想问，按恰好共享一个齐肯多夫展开项的条件每步选取最小未用正整数，最终能否遍历所有正整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rémy Sigrist"
+        ],
+        "locator": "%C, “Conjecture: this sequence is a permutation of the positive integers.” The defining rule is in %N and the one-based indexing is in %O.",
+        "path": "README.md",
+        "prior_credit": "Rémy Sigrist authored the OEIS entry. The conjecture comment is unsigned. Trureturing later proved that the same one-based greedy sequence is total and permutes the positive integers.",
+        "revision": "b6b4239c9eba78be04a999782ed28f892edf9bae",
+        "sha256": "a365ba2ecaf5f994e326f4ecbb56081342fc791253692770b5aa6c1583c0e0da"
+      },
+      "state": "preparing",
+      "target_digest": "08e2d48b1f778d26f08775cf261ba47f27205e270e078033c8d2805ab39e0391"
+    }
+  }
 }
