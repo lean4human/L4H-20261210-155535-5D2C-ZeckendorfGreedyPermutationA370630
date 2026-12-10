@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_0=0$, $F_1=1$, and $F_{k+2}=F_{k+1}+F_k$. For each positive integer $m$, let $Z(m)$ be the unique finite set of pairwise nonconsecutive indices $k\\ge 2$ such that $m=\\sum_{k\\in Z(m)}F_k$.",
+      "id": "canonical-support",
+      "lean_fragment": "def a370630Support (m : ℕ) : Finset ℕ := (Nat.zeckendorf m).toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with $a(1)=1$. For each $n\\ge 1$, choose $a(n+1)$ to be the least positive integer $m$ such that\n$$\nm\\notin\\{a(1),\\ldots,a(n)\\}\n\\qquad\\text{and}\\qquad\n|Z(a(n))\\cap Z(m)|=1.\n$$\n\nProve or disprove that this rule defines $a(n)$ for every $n\\ge 1$ and that the resulting sequence is a permutation of the positive integers. In other words, every positive integer occurs at exactly one positive index of this same sequence.\n\n## Source or original work\n\nThe On-Line Encyclopedia of Integer Sequences, entry A370630 by Rémy Sigrist (2024), revision 16. The conjecture appears in %C, and %N and %O specify the sequence and its indexing.\n\n## Definitions and assumptions\n\nAll sequence positions and values are positive integers. The Zeckendorf weights begin with $F_2=1$ and $F_3=2$.",
+      "id": "positive-initialization",
+      "lean_fragment": "a 1 = 1 ∧\n  (∀ n, 1 ≤ n → 0 < a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with $a(1)=1$. For each $n\\ge 1$, choose $a(n+1)$ to be the least positive integer $m$ such that\n$$\nm\\notin\\{a(1),\\ldots,a(n)\\}\n\\qquad\\text{and}\\qquad\n|Z(a(n))\\cap Z(m)|=1.\n$$",
+      "id": "eligible-successor",
+      "lean_fragment": "(a370630Support x ∩ a370630Support y).card = 1\n\n/-- An eligible successor is positive, absent from the full prefix, and adjacent. -/\ndef a370630Eligible (a : ℕ → ℕ) (n m : ℕ) : Prop :=\n  0 < m ∧ (∀ k, 1 ≤ k → k ≤ n → a k ≠ m) ∧ a370630Adjacent (a n) m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with $a(1)=1$. For each $n\\ge 1$, choose $a(n+1)$ to be the least positive integer $m$ such that\n$$\nm\\notin\\{a(1),\\ldots,a(n)\\}\n\\qquad\\text{and}\\qquad\n|Z(a(n))\\cap Z(m)|=1.\n$$\n\nProve or disprove that this rule defines $a(n)$ for every $n\\ge 1$ and that the resulting sequence is a permutation of the positive integers. In other words, every positive integer occurs at exactly one positive index of this same sequence.",
+      "id": "total-greedy-choice",
+      "lean_fragment": "(∀ n, 1 ≤ n → a370630Eligible a n (a (n + 1)) ∧\n    ∀ m, a370630Eligible a n m → a (n + 1) ≤ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that this rule defines $a(n)$ for every $n\\ge 1$ and that the resulting sequence is a permutation of the positive integers. In other words, every positive integer occurs at exactly one positive index of this same sequence.",
+      "id": "distinctness",
+      "lean_fragment": "(∀ i j, 1 ≤ i → 1 ≤ j → a i = a j → i = j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that this rule defines $a(n)$ for every $n\\ge 1$ and that the resulting sequence is a permutation of the positive integers. In other words, every positive integer occurs at exactly one positive index of this same sequence.",
+      "id": "positive-coverage",
+      "lean_fragment": "∀ m, 1 ≤ m → ∃ n, 1 ≤ n ∧ a n = m\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, a370630IsGreedyPermutation a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b6b4239c9eba78be04a999782ed28f892edf9bae",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the one-based initial value, canonical Zeckendorf support, full-prefix exclusion, exact-one overlap, and numerical leastness. It asks for a total sequence that visits every positive integer exactly once.",
+      "credit": "Rémy Sigrist authored the OEIS entry on 1 May 2024. Revision 16 dated 4 May 2024 contains the unsigned conjecture in %C. Trureturing later supplied a complete positive result at the fixed theorem result.",
+      "motivation": "The OEIS entry A370630 studies a greedy rearrangement of positive integers whose consecutive terms share one canonical Fibonacci summand. The conjecture asks whether every positive integer is eventually reached.",
+      "statement": "Let $F_0=0$, $F_1=1$, and $F_{k+2}=F_{k+1}+F_k$. For each positive integer $m$, let $Z(m)$ be the unique finite set of pairwise nonconsecutive indices $k\\ge 2$ such that $m=\\sum_{k\\in Z(m)}F_k$.\n\nStart with $a(1)=1$. For each $n\\ge 1$, choose $a(n+1)$ to be the least positive integer $m$ such that\n$$\nm\\notin\\{a(1),\\ldots,a(n)\\}\n\\qquad\\text{and}\\qquad\n|Z(a(n))\\cap Z(m)|=1.\n$$\n\nProve or disprove that this rule defines $a(n)$ for every $n\\ge 1$ and that the resulting sequence is a permutation of the positive integers. In other words, every positive integer occurs at exactly one positive index of this same sequence.",
+      "title": "OEIS A370630 permutation conjecture for the Zeckendorf greedy sequence"
+    },
+    "zh": {
+      "contribution": "形式化固定从一开始的下标、初值、规范展开下标集、完整前缀排除、交集基数恰为一及数值最小性，要求同一数列处处有定义且每个正整数恰好出现一次。",
+      "credit": "Rémy Sigrist 于 2024 年 5 月 1 日编写该 OEIS 条目。2024 年 5 月 4 日第 16 版的 %C 猜想未单独署名。Trureturing 后续固定版本的 result 定理给出完整肯定解答。",
+      "motivation": "OEIS A370630 研究按规范齐肯多夫展开恰好共享一个斐波那契项的条件逐步选取最小未用正整数的数列，猜想该数列能遍历全部正整数。",
+      "statement": "设 $F_0=0$、$F_1=1$，且 $F_{k+2}=F_{k+1}+F_k$。对每个正整数 $m$，记 $Z(m)$ 为满足 $m=\\sum_{k\\in Z(m)}F_k$ 的唯一有限下标集，其中每个下标 $k\\ge 2$，且任意两个下标都不相邻。\n\n令 $a(1)=1$。对每个 $n\\ge 1$，取 $a(n+1)$ 为满足下列条件的最小正整数 $m$：\n$$\nm\\notin\\{a(1),\\ldots,a(n)\\}\n\\qquad\\text{且}\\qquad\n|Z(a(n))\\cap Z(m)|=1.\n$$\n\n请证明或否证该规则对每个 $n\\ge 1$ 都能定义 $a(n)$，且所得数列是正整数的一个排列。也就是说，每个正整数都在同一个数列中恰好出现一次，且其下标为正。",
+      "title": "OEIS A370630 的齐肯多夫贪心数列排列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155535-5D2C-ZeckendorfGreedyPermutationA370630",
+  "review_scope": {
+    "boundary_cases": "The first occupied Fibonacci index is two, the first sequence value and index are one, and every subsequent positive stage is included. The auxiliary zero argument has no constraint.",
+    "correspondence": {
+      "conclusion": "A single total one-based sequence follows the actual least eligible rule, is injective on positive indices, and attains all positive integers.",
+      "correspondence": "The archived rule and source %N specify the actual numerical least-unused choice. The initial condition and leastness uniquely prescribe every positive term of any total witness, so the existential target expresses the source sequence and its permutation conjecture.",
+      "definitions": "Use canonical finite Fibonacci-index supports with indices at least two, their intersection cardinality, and eligibility consisting of positivity and exclusion of the entire one-based prefix.",
+      "hypotheses": "The standard Fibonacci recurrence fixes the weights. Positive stages and positive candidate values are explicit, with a(1)=1 as in the source examples.",
+      "reviewer": "site-review-3lqK1xWknhOQ9EGkFE5T53h4saPHZogZdtF96qedzkc",
+      "scope": "The precise conjecture is A370630 revision 16 %C with the defining %N, %e and %O. Neighboring sequence references describe separate conditions. Trureturing result at the registered revision proves this exact positive direction.",
+      "source_statement": "OEIS A370630 revision 16 %N defines the lexicographically earliest distinct positive-integer sequence with exactly one common Zeckendorf summand between consecutive terms. %C asks if it is a permutation."
+    },
+    "dependencies": "The representation uses Mathlib Nat.zeckendorf and finite-set operations. The source archive registers the later Trureturing result using canonical wdigits. The citation proof unfolds the parallel definitions.",
+    "domains": "Natural-number terms and indices with explicit positive-domain guards implement the positive integers and the one-based source offset.",
+    "nonvacuity": "The target demands an actual function and an eligible successor at every positive stage. Its coverage conjunct gives an actual positive index for every positive integer.",
+    "preparer": "site-publication-b6b4239c9eba78be04a999782ed28f892edf9bae",
+    "reviewer": "site-review-3lqK1xWknhOQ9EGkFE5T53h4saPHZogZdtF96qedzkc",
+    "source_sha256": "a365ba2ecaf5f994e326f4ecbb56081342fc791253692770b5aa6c1583c0e0da",
+    "target_digest": "08e2d48b1f778d26f08775cf261ba47f27205e270e078033c8d2805ab39e0391"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rémy Sigrist"
+    ],
+    "locator": "%C, “Conjecture: this sequence is a permutation of the positive integers.” The defining rule is in %N and the one-based indexing is in %O.",
+    "path": "README.md",
+    "prior_credit": "Rémy Sigrist authored the OEIS entry. The conjecture comment is unsigned. Trureturing later proved that the same one-based greedy sequence is total and permutes the positive integers.",
+    "revision": "b6b4239c9eba78be04a999782ed28f892edf9bae",
+    "sha256": "a365ba2ecaf5f994e326f4ecbb56081342fc791253692770b5aa6c1583c0e0da"
+  },
+  "source_digest": "a365ba2ecaf5f994e326f4ecbb56081342fc791253692770b5aa6c1583c0e0da",
+  "sources": {
+    "README.md": {
+      "sha256": "a365ba2ecaf5f994e326f4ecbb56081342fc791253692770b5aa6c1583c0e0da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The indices of the summands in the canonical Zeckendorf representation. -/\ndef a370630Support (m : ℕ) : Finset ℕ := (Nat.zeckendorf m).toFinset\n\n/-- The expansions share exactly one Fibonacci summand. -/\ndef a370630Adjacent (x y : ℕ) : Prop :=\n  (a370630Support x ∩ a370630Support y).card = 1\n\n/-- An eligible successor is positive, absent from the full prefix, and adjacent. -/\ndef a370630Eligible (a : ℕ → ℕ) (n m : ℕ) : Prop :=\n  0 < m ∧ (∀ k, 1 ≤ k → k ≤ n → a k ≠ m) ∧ a370630Adjacent (a n) m\n\n/-- The one-based greedy sequence is total and visits each positive integer exactly once. -/\ndef a370630IsGreedyPermutation (a : ℕ → ℕ) : Prop :=\n  a 1 = 1 ∧\n  (∀ n, 1 ≤ n → 0 < a n) ∧\n  (∀ n, 1 ≤ n → a370630Eligible a n (a (n + 1)) ∧\n    ∀ m, a370630Eligible a n m → a (n + 1) ≤ m) ∧\n  (∀ i j, 1 ≤ i → 1 ≤ j → a i = a j → i = j) ∧\n  ∀ m, 1 ≤ m → ∃ n, 1 ≤ n ∧ a n = m\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, a370630IsGreedyPermutation a\n",
+    "state": "preparing",
+    "target_digest": "08e2d48b1f778d26f08775cf261ba47f27205e270e078033c8d2805ab39e0391"
+  },
+  "target_id": "proposition"
+}
