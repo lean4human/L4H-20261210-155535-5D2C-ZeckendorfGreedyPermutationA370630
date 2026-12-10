@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The occupied index 2 represents the value 1, and index 3 represents the value 2. The excluded index 1 would duplicate the weight 1.",
+      "clause": "canonical-support",
+      "conclusion": "The support of a value identifies its Fibonacci summands exactly once, which supplies the set on which the adjacency relation is evaluated.",
+      "definitions": "Nat.zeckendorf lists the canonical Fibonacci indices and toFinset makes their set. This agrees with the stated unique finite nonconsecutive representation.",
+      "dependencies": "Mathlib Nat.zeckendorf supplies the canonical representation. The fixed archive also identifies wdigits and its canonicality, decoding and uniqueness.",
+      "hypotheses": "The standard recurrence and starting weights F₂ = 1 and F₃ = 2 determine the representation convention. Occupied indices are at least two.",
+      "nonvacuity": "Every positive integer has a canonical Zeckendorf expansion, so its finite support exists and has at least one occupied index.",
+      "quantifiers": "For every positive integer m, its representation is the unique canonical finite support of Fibonacci indices.",
+      "scope_and_credit": "OEIS A370630 revision 16, %N and %e, use Zeckendorf expansions, with the archived PARI rule assigning bit j to Fibonacci index 2+j.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the initial value is required and the first transition is governed by the same rule. The auxiliary argument zero is outside the source domain.",
+      "clause": "positive-initialization",
+      "conclusion": "The initial condition is a(1) = 1 and the separate universal conjunct guarantees that all subsequent terms are positive.",
+      "definitions": "The one-based sequence is represented as a natural-number function. Its first specified value is 1, and its support uses the canonical weights.",
+      "dependencies": "The positivity predicate uses ordinary natural-number order. The representation weights are fixed by Mathlib Nat.zeckendorf.",
+      "hypotheses": "All intended positions and terms are positive, as stipulated in the frozen assumptions and the source offset.",
+      "nonvacuity": "The source explicitly begins with the positive value 1, whose canonical support is the singleton containing index 2.",
+      "quantifiers": "Every sequence position under consideration satisfies 1 ≤ n, and every value at such a position is positive.",
+      "scope_and_credit": "Source %N states distinct positive integers, %O gives offset 1,2, and %e line 184 gives the initial value 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the prefix consists solely of 1. An overlap of zero or of two or more terms fails the equality to one.",
+      "clause": "eligible-successor",
+      "conclusion": "A candidate is eligible precisely if it is unused throughout the actual prefix and shares exactly one canonical summand with the current term.",
+      "definitions": "The predicate conjoins positivity, inequality against all previous values and the finite intersection cardinality equal to one.",
+      "dependencies": "Finite-set intersection and cardinality faithfully encode common canonical terms, while natural order encodes the entire positive prefix.",
+      "hypotheses": "The current term is a(n), the prefix includes a(n), and m is a positive integer expressed using canonical Fibonacci indices.",
+      "nonvacuity": "The predicate is a genuine constraint on a candidate. The subsequent positive-stage conjunct requires an actual eligible successor for each n.",
+      "quantifiers": "At each positive stage n and for any candidate m, every index k in the full interval from 1 through n is checked.",
+      "scope_and_credit": "Source %N states distinct terms and exactly one common Zeckendorf summand. The archive records the PARI seen test and bitand/hammingweight equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first comparison is at n=1 and continues for all positive stages without a finite cutoff. The least eligible integer is unique.",
+      "clause": "total-greedy-choice",
+      "conclusion": "Eligibility of the actual successor supplies total continuation, and the universal inequality fixes its numerical minimum at each stage.",
+      "definitions": "The chosen value is the positive eligible successor of the same sequence, and numerical comparison with every eligible value specifies leastness.",
+      "dependencies": "Natural-number order supplies numerical leastness. The independently fixed source archive records the actual least-unused rule underlying the lexicographic description.",
+      "hypotheses": "Candidate positivity, full-prefix exclusion and exact-one adjacency occur inside Eligible. The positive stage bound is explicit.",
+      "nonvacuity": "Existence of a successor is asserted through the first conjunct at every stage, so the universal minimum condition cannot hold only because no candidate exists.",
+      "quantifiers": "For every n at least one, the choice is required at n+1. For every natural-number m, eligibility implies the chosen value is at most m.",
+      "scope_and_credit": "Source %N describes the lexicographically earliest sequence and the fixed dossier specifies least-unused recursion. Totality is part of the same conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the same index is allowed. An equality involving the auxiliary zero index falls outside the positive-index assertion.",
+      "clause": "distinctness",
+      "conclusion": "The conjunct excludes repetitions among all positive positions, directly expressing the distinctness required by the source.",
+      "definitions": "Injectivity on positive indices formalizes occurrence at most once in the same one-based sequence.",
+      "dependencies": "This is an ordinary implication over natural numbers using equality of values of the one chosen sequence.",
+      "hypotheses": "Both indices are constrained to be at least one. The terms are positive by the separate positivity conjunct.",
+      "nonvacuity": "There is an actual function witnessing the entire target, and both positive positions and their values exist by totality.",
+      "quantifiers": "For all natural indices i and j in the positive domain, equal sequence values force the indices to coincide.",
+      "scope_and_credit": "Source %N expressly requires distinct positive integers. This conjunct captures the at-most-once part of the frozen permutation statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value 1 is included, and zero is excluded from both coverage and the positive-index domain. There is no upper bound on m or n.",
+      "clause": "positive-coverage",
+      "conclusion": "Every positive integer occurs in the actual total least-unused sequence, and injectivity ensures its unique positive occurrence.",
+      "definitions": "Surjectivity onto the positive integers combines with positive-term distinctness to express the exact permutation assertion.",
+      "dependencies": "The outer existential binds one natural-number function for the entire conjunction. Earlier conjuncts fix the initial value and numerical greedy recursion.",
+      "hypotheses": "The tested values satisfy m at least one and the witnessing positions satisfy n at least one. All previous greedy conjuncts hold for the same a.",
+      "nonvacuity": "Coverage is an explicit existential obligation for each positive m, including every value beyond the displayed finite source prefix.",
+      "quantifiers": "There exists a single sequence a. Within its permutation property each positive value m has an existential positive index n with a(n) equal to m.",
+      "scope_and_credit": "Source %C line 160 asks whether this sequence is a permutation of the positive integers. The later Trureturing theorem result addresses that full positive assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97f61e8eb3d8c2b59760d0f40d67d6886343d65fa1a932aca8750b807a9b66fe",
+  "repository": "lean4human/L4H-20261210-155535-5D2C-ZeckendorfGreedyPermutationA370630",
+  "reviewer_operation": "site-review-3lqK1xWknhOQ9EGkFE5T53h4saPHZogZdtF96qedzkc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete archived OEIS A370630 revision 16 contains one explicit conjecture, the permutation assertion in %C. The associated %N definition, %O offset, %e initial example and the archived PARI candidate rule determine the same canonical-support recursion. The frozen manuscript requires totality, least unused successor selection, positive-domain injectivity and coverage. All are accounted for by the positively quantified conjuncts of a370630IsGreedyPermutation and its single existential sequence. The %Y references concern related sequences with different conditions. The fixed later Trureturing result supports the whole affirmative proposition and preserves the source attribution.",
+  "source_digest": "a365ba2ecaf5f994e326f4ecbb56081342fc791253692770b5aa6c1583c0e0da",
+  "target_id": "proposition"
+}

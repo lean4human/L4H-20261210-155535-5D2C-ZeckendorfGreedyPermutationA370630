@@ -24,6 +24,30 @@
           "value": "该猜想问，按恰好共享一个齐肯多夫展开项的条件每步选取最小未用正整数，最终能否遍历所有正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first occupied Fibonacci index is two, the first sequence value and index are one, and every subsequent positive stage is included. The auxiliary zero argument has no constraint.",
+        "correspondence": {
+          "conclusion": "A single total one-based sequence follows the actual least eligible rule, is injective on positive indices, and attains all positive integers.",
+          "correspondence": "The archived rule and source %N specify the actual numerical least-unused choice. The initial condition and leastness uniquely prescribe every positive term of any total witness, so the existential target expresses the source sequence and its permutation conjecture.",
+          "definitions": "Use canonical finite Fibonacci-index supports with indices at least two, their intersection cardinality, and eligibility consisting of positivity and exclusion of the entire one-based prefix.",
+          "hypotheses": "The standard Fibonacci recurrence fixes the weights. Positive stages and positive candidate values are explicit, with a(1)=1 as in the source examples.",
+          "reviewer": "site-review-3lqK1xWknhOQ9EGkFE5T53h4saPHZogZdtF96qedzkc",
+          "scope": "The precise conjecture is A370630 revision 16 %C with the defining %N, %e and %O. Neighboring sequence references describe separate conditions. Trureturing result at the registered revision proves this exact positive direction.",
+          "source_statement": "OEIS A370630 revision 16 %N defines the lexicographically earliest distinct positive-integer sequence with exactly one common Zeckendorf summand between consecutive terms. %C asks if it is a permutation."
+        },
+        "dependencies": "The representation uses Mathlib Nat.zeckendorf and finite-set operations. The source archive registers the later Trureturing result using canonical wdigits. The citation proof unfolds the parallel definitions.",
+        "domains": "Natural-number terms and indices with explicit positive-domain guards implement the positive integers and the one-based source offset.",
+        "evidence": {
+          "audit_sha256": "5ee7e3418196f184ca2fe8a32dd27f9557711ee9f73851fede8cd246b33ed02a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97f61e8eb3d8c2b59760d0f40d67d6886343d65fa1a932aca8750b807a9b66fe"
+        },
+        "nonvacuity": "The target demands an actual function and an eligible successor at every positive stage. Its coverage conjunct gives an actual positive index for every positive integer.",
+        "preparer": "site-publication-b6b4239c9eba78be04a999782ed28f892edf9bae",
+        "reviewer": "site-review-3lqK1xWknhOQ9EGkFE5T53h4saPHZogZdtF96qedzkc",
+        "source_sha256": "a365ba2ecaf5f994e326f4ecbb56081342fc791253692770b5aa6c1583c0e0da",
+        "target_digest": "08e2d48b1f778d26f08775cf261ba47f27205e270e078033c8d2805ab39e0391"
+      },
       "source": {
         "authors": [
           "Rémy Sigrist"
@@ -34,7 +58,7 @@
         "revision": "b6b4239c9eba78be04a999782ed28f892edf9bae",
         "sha256": "a365ba2ecaf5f994e326f4ecbb56081342fc791253692770b5aa6c1583c0e0da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "08e2d48b1f778d26f08775cf261ba47f27205e270e078033c8d2805ab39e0391"
     }
   }
